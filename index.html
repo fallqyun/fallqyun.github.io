@@ -1,453 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Fallqyun | Growth Journey</title>
-
-    <!-- GLOBAL CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muhamad Naufal | Business Support Officer</title>
+    <meta name="description" content="Meet Muhamad Naufal (Fallqyun), a Business Support Officer with experience in project management, IT support and marketing.">
     <link rel="stylesheet" href="style.css">
-
-    <!-- LOCAL STYLE -->
     <style>
-
-        /* ========================= */
-        /* RUNNING WRAPPER */
-        /* ========================= */
-
-        .running-wrapper{
-            width:94%;
-            max-width:1600px;
-
-            margin:auto;
-
-            margin-top:-10px;
-            margin-bottom:20px;
-
-            overflow:hidden;
+        body.home-page {
+            --mint: #84f5c5;
+            --muted: #b5c2bf;
+            --line: #ffffff24;
+            background: radial-gradient(ellipse at 80% 12%, #16332b, transparent 38%), #090e0e;
+            opacity: 1;
+            transform: none;
         }
-
-        /* RUNNING TEXT */
-
-        .running-text{
-            width:100%;
-
-            padding:22px 0;
-
-            border-radius:0 0 32px 32px;
-
-            background:
-                rgba(255,255,255,0.03);
-
-            border:
-                1px solid rgba(255,255,255,0.18);
-
-            backdrop-filter:blur(10px);
-
-            box-shadow:
-                0 0 25px rgba(255,255,255,0.04),
-                inset 0 0 20px rgba(255,255,255,0.03);
-
-            overflow:hidden;
+        .home-page .navbar, main { width: min(90%, 1150px); margin-inline: auto; }
+        .home-page .navbar { height: 72px; padding-inline: 18px; border-color: var(--line); }
+        .home-page .nav-link { color: var(--muted); }
+        .home-page .nav-link:is(.active,:hover) { color: white; }
+        .intro {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            align-items: center;
+            gap: 6%;
+            padding: clamp(44px,6vw,88px) 0;
         }
-
-        /* TRACK */
-
-        .running-track{
-            display:flex;
-
-            width:max-content;
-
-            animation:
-                marquee 20s linear infinite;
+        .role { display: flex; gap: 12px; align-items: center; color: var(--mint); font-weight: 600; }
+        .role::before {
+            content: ""; width: 8px; height: 8px; border-radius: 50%;
+            background: currentColor; box-shadow: 0 0 0 5px #84f5c51a; margin-left: 5px;
         }
-
-        /* TEXT */
-
-        .running-track span{
-            font-size:16px;
-
-            font-weight:600;
-
-            letter-spacing:1px;
-
-            color:transparent;
-
-            -webkit-text-stroke:
-                1px rgba(255,255,255,0.95);
-
-            padding-right:80px;
-
-            white-space:nowrap;
-
-            text-transform:uppercase;
+        h1 { margin: 28px 0; font-size: clamp(50px,7.6vw,98px); letter-spacing: -.07em; line-height: .98; }
+        h1 em { font: italic 1.08em/.95 Georgia,serif; color: var(--mint); letter-spacing: -.055em; }
+        main p { color: var(--muted); line-height: 1.65; max-width: 52ch; }
+        .intro p { font-size: clamp(16px,1.45vw,19px); max-width: 43ch; }
+        .actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
+        .actions a { text-decoration: none; color: white; font-weight: bold; padding-block: 14px; }
+        .actions a:first-child { background: var(--mint); color: #092219; padding-inline: 22px; border-radius: 30px; }
+        .actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .portrait { position: relative; margin: 0 12px 12px 0; }
+        .portrait::before {
+            content: ""; position: absolute; inset: 12px -12px -12px 12px;
+            border: 1px solid #84f5c580; border-radius: 46% 46% 24px 24px;
         }
-
-        /* ANIMATION */
-
-        @keyframes marquee{
-
-            from{
-                transform:translateX(0);
-            }
-
-            to{
-                transform:translateX(-50%);
-            }
+        .portrait img {
+            display: block; width: 100%; aspect-ratio: 5/6; object-fit: cover;
+            position: relative; border-radius: 46% 46% 24px 24px;
         }
-
-        /* ========================= */
-        /* ABOUT SECTION */
-        /* ========================= */
-
-        .about-section{
-            padding:10px 6% 45px;
+        #experience {
+            display: grid; grid-template-columns: 1fr 2fr; gap: 6%;
+            border-top: 1px solid var(--line); padding: 56px 0 80px; scroll-margin-top: 110px;
         }
-
-        /* ABOUT CONTAINER */
-
-        .about-container{
-            display:grid;
-
-            grid-template-columns:
-                0.9fr
-                1.2fr
-                0.9fr
-                0.9fr;
-
-            align-items:center;
-
-            gap:35px;
+        h2 { font-size: clamp(34px,4vw,54px); letter-spacing: -.055em; }
+        .career { list-style: none; }
+        .career li { padding: 28px 0; border-bottom: 1px solid var(--line); }
+        .career li:first-child { padding-top: 0; }
+        .career li:first-child h3, .career li:first-child span { color: var(--mint); }
+        .career span { color: var(--muted); font: 14px monospace; }
+        .career h3 { margin: 8px 0; font-size: clamp(22px,2.2vw,31px); letter-spacing: -.035em; }
+        .career p { max-width: 62ch; }
+        .home-page footer { color: var(--muted); }
+        @media (max-width: 950px) {
+            .home-page .navbar { flex-direction: row; gap: 0; padding: 0 10px; }
+            .home-page .nav-link { padding: 14px 10px; font-size: 14px; }
+            .home-page .logo { position: static; transform: none; order: 0; }
+            .home-page .nav-group { width: auto; gap: 0; }
         }
-
-        /* IMAGE */
-
-        .about-image{
-            display:flex;
-            justify-content:center;
-            align-items:center;
+        @media (max-width: 760px) {
+            .home-page .navbar { width: 96%; top: 8px; height: 56px; padding: 0 6px; }
+            .home-page .logo, .home-page .indicator { display: none; }
+            .home-page .nav-group { display: contents; }
+            .home-page .nav-link { padding: 14px 4px; font-size: clamp(12px,3.4vw,15px); }
+            .home-page .nav-link.active { color: var(--mint); }
+            .intro, #experience { grid-template-columns: 1fr; gap: 36px; }
+            .intro { padding-top: 28px; }
+            h1 { font-size: min(15vw,86px); margin: 20px 0; }
+            .portrait { width: min(96%,420px); justify-self: center; }
+            .portrait img { aspect-ratio: 1; }
+            .actions { font-size: 14px; gap: 16px; }
+            #experience { padding-block: 36px; }
         }
-
-        .about-image img{
-            width:100%;
-            max-width:300px;
-
-            aspect-ratio:1/1;
-
-            object-fit:cover;
-
-            border-radius:30px;
-
-            border:
-                1px solid rgba(255,255,255,0.08);
-
-            box-shadow:
-                0 20px 40px rgba(0,0,0,0.4);
-
-            transition:0.4s ease;
-        }
-
-        .about-image img:hover{
-            transform:
-                translateY(-10px)
-                scale(1.02);
-        }
-
-        /* CENTER */
-
-        .about-center{
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-        }
-
-        /* TAG */
-
-        .about-tag{
-            display:inline-block;
-
-            width:fit-content;
-
-            padding:8px 16px;
-
-            border-radius:30px;
-
-            background:
-                rgba(255,255,255,0.05);
-
-            border:
-                1px solid rgba(255,255,255,0.08);
-
-            color:#00ff9f;
-
-            letter-spacing:2px;
-            font-size:13px;
-
-            margin-bottom:25px;
-        }
-
-        /* TITLE */
-
-        .about-center h2{
-            font-size:60px;
-
-            line-height:1.1;
-
-            max-width:500px;
-        }
-
-        /* CARD */
-
-        .about-card{
-            background:
-                rgba(255,255,255,0.03);
-
-            border:
-                1px solid rgba(255,255,255,0.05);
-
-            backdrop-filter:blur(12px);
-
-            border-radius:30px;
-
-            padding:35px;
-
-            box-shadow:
-                0 10px 30px rgba(0,0,0,0.3);
-
-            transition:0.4s ease;
-        }
-
-        .about-card:hover{
-            transform:translateY(-8px);
-
-            border-color:
-                rgba(0,255,159,0.2);
-        }
-
-        /* TEXT */
-
-        .about-card p{
-            font-size:16px;
-
-            line-height:1.8;
-
-            color:#bdbdbd;
-
-            margin-bottom:20px;
-        }
-
-        /* ========================= */
-        /* JOURNEY SECTION */
-        /* ========================= */
-
-        .journey-section{
-            padding:1px 10%;
-        }
-
-        /* HEADER */
-
-        .journey-header{
-            margin-bottom:80px;
-        }
-
-        .journey-tag{
-            display:inline-block;
-
-            padding:8px 16px;
-
-            border-radius:30px;
-
-            background:
-                rgba(255,255,255,0.05);
-
-            border:
-                1px solid rgba(255,255,255,0.08);
-
-            color:#00ff9f;
-
-            letter-spacing:2px;
-            font-size:13px;
-
-            margin-bottom:20px;
-        }
-
-        .journey-header h2{
-            font-size:64px;
-
-            line-height:1.1;
-        }
-
-        /* TIMELINE */
-
-        .timeline{
-            position:relative;
-
-            margin-left:20px;
-
-            border-left:
-                2px solid rgba(255,255,255,0.08);
-        }
-
-        /* ITEM */
-
-        .timeline-item{
-            position:relative;
-
-            padding-left:50px;
-            padding-bottom:70px;
-        }
-
-        /* DOT */
-
-        .timeline-dot{
-            position:absolute;
-
-            left:-11px;
-            top:5px;
-
-            width:20px;
-            height:20px;
-
-            background:#00ff9f;
-
-            border-radius:50%;
-
-            box-shadow:
-                0 0 15px rgba(0,255,159,0.7);
-        }
-
-        /* CONTENT */
-
-        .timeline-content{
-            background:
-                rgba(255,255,255,0.03);
-
-            border:
-                1px solid rgba(255,255,255,0.05);
-
-            backdrop-filter:blur(10px);
-
-            border-radius:25px;
-
-            padding:30px;
-
-            transition:0.4s ease;
-        }
-
-        .timeline-content:hover{
-            transform:translateY(-8px);
-
-            border-color:
-                rgba(0,255,159,0.2);
-        }
-
-        /* YEAR */
-
-        .timeline-year{
-            color:#00ff9f;
-
-            font-size:14px;
-
-            letter-spacing:1px;
-        }
-
-        /* TITLE */
-
-        .timeline-content h3{
-            margin-top:10px;
-            margin-bottom:15px;
-
-            font-size:28px;
-        }
-
-        /* TEXT */
-
-        .timeline-content p{
-            color:#bdbdbd;
-
-            line-height:1.8;
-
-            font-size:15px;
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width:1200px){
-
-            .about-container{
-                grid-template-columns:1fr;
-            }
-
-            .about-center{
-                text-align:center;
-                align-items:center;
-            }
-
-            .about-center h2{
-                font-size:52px;
-            }
-        }
-
-        @media (max-width:768px){
-
-            .journey-header h2{
-                font-size:42px;
-            }
-
-            .about-center h2{
-                font-size:42px;
-            }
-
-            .timeline-item{
-                padding-left:35px;
-            }
-        }
-
     </style>
-
 </head>
-
 <body class="home-page">
-
-    <!-- ========================= -->
-    <!-- NAVBAR -->
-    <!-- ========================= -->
-
-<nav class="navbar">
-
-    <!-- LEFT MENU -->
+    <nav class="navbar">
     <div class="nav-group left">
-
         <a href="index.html" class="nav-link active">
             About Me
         </a>
-
         <a href="dashboard.html" class="nav-link">
             Dashboard
         </a>
-
     </div>
-
-    <!-- LOGO -->
     <div class="logo">
-
         <span class="logo-icon"></span>
-
         Fallqyun
-
     </div>
-
-        <!-- RIGHT MENU -->
     <div class="nav-group right">
-
         <a href="projects.html" class="nav-link">
             Projects
         </a>
-
         <a
             href="login.html"
             class="nav-link"
@@ -455,247 +108,55 @@
         >
             Login
         </a>
-
     </div>
-
-    <!-- INDICATOR -->
     <div class="indicator"></div>
-
 </nav>
-
-    <!-- ========================= -->
-    <!-- HERO SECTION -->
-    <!-- ========================= -->
-
-    <section class="hero">
-
-        <div class="hero-overlay"></div>
-
-    </section>
-
-    <!-- ========================= -->
-    <!-- RUNNING TEXT -->
-    <!-- ========================= -->
-
-    <section class="running-wrapper">
-
-        <div class="running-text">
-
-            <div class="running-track">
-
-                <span>
-                    Creator by Fallqyun
-                    &nbsp; | &nbsp;
-                    IG : Fallqyun
-                    &nbsp; | &nbsp;
-                    LinkedIn : Muhamad (Fallqyun) Naufal
-                    &nbsp; | &nbsp;
-                </span>
-
-                <span>
-                    Creator by Fallqyun
-                    &nbsp; | &nbsp;
-                    IG : Fallqyun
-                    &nbsp; | &nbsp;
-                    LinkedIn : Muhamad (Fallqyun) Naufal
-                    &nbsp; | &nbsp;
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="ambient-stage">
-
-        <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
-
-    <!-- ========================= -->
-    <!-- ABOUT SECTION -->
-    <!-- ========================= -->
-
-    <section class="about-section">
-
-        <div class="about-container">
-
-            <div class="about-image">
-
-                <img src="profile.jpg" alt="Fallqyun">
-
-            </div>
-
-            <div class="about-center">
-
-                <span class="about-tag">
-                    WHO I AM
-                </span>
-
-                <h2>
-                    Redefining <br>
-                    Technology <br>
-                    Experience.
-                </h2>
-
-            </div>
-
-            <div class="about-card">
-
-                <p>
-                    I am an Informatics Engineering graduate from
-                    Cendekia Abditama University, graduating in 2024.
-                </p>
-
-                <p>
-                    I have a strong passion for technology,
-                    operational systems, innovation,
-                    and communication-driven problem solving.
-                </p>
-
-            </div>
-
-            <div class="about-card">
-
-                <p>
-                    As an ambitious individual with a strong sense
-                    of discipline, I believe growth comes from
-                    consistency, courage, and continuous self-development.
-                </p>
-
-                <p>
-                    Through this website, I document my journey,
-                    mindset, experiences, and progress toward becoming
-                    a better version of myself every single day.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    </div>
-
-    <!-- ========================= -->
-    <!-- JOURNEY SECTION -->
-    <!-- ========================= -->
-
-    <section class="journey-section">
-
-        <div class="journey-header">
-
-            <span class="journey-tag">
-                MY JOURNEY
-            </span>
-
-            <h2>
-                The Path That <br>
-                Shaped Me.
-            </h2>
-
-        </div>
-
-        <div class="timeline">
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span class="timeline-year">
-                        2020 — 2024
-                    </span>
-
-                    <h3>Education</h3>
-
-                    <p>
-                        Started my Informatics Engineering journey at
-                        Cendekia Abditama University and developed
-                        a strong passion for technology, systems,
-                        and innovation-driven problem solving.
-                    </p>
-
+    <main>
+        <section class="intro" aria-labelledby="name">
+            <div>
+                <div class="role">Business Support Officer</div>
+                <h1 id="name">Muhamad<br> <em>Naufal</em></h1>
+                <p>I’m Naufal, also known as Fallqyun. I started in university admissions, moved into IT support and project management, and now work in business support.</p>
+                <div class="actions">
+                    <a href="#experience">My experience ↓</a>
+                    <a href="#contact">Get in touch ↘</a>
                 </div>
-
             </div>
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span class="timeline-year">
-                        2021 — 2023
-                    </span>
-
-                    <h3>PMB Staff</h3>
-
-                    <p>
-                        Worked at Cendekia Abditama University,
-                        focusing on IT support, operational assistance,
-                        data processing, and communication
-                        for student admission systems.
-                    </p>
-
-                </div>
-
+            <div class="portrait">
+                <img src="profile.jpg" alt="Muhamad Naufal" fetchpriority="high">
             </div>
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span class="timeline-year">
-                        2023 — 2025
-                    </span>
-
-                    <h3>IT Support & Marketing</h3>
-
-                    <p>
-                        Built professional experience handling
-                        technical support, troubleshooting,
-                        operational systems, marketing activities,
-                        and communication-based responsibilities.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span class="timeline-year">
-                        2025 — 2026
-                    </span>
-
+        </section>
+        <section id="experience" aria-labelledby="journey">
+            <h2 id="journey">My journey</h2>
+            <ol class="career">
+                <li>
+                    <span>Present</span>
+                    <h3>Business Support Officer</h3>
+                </li>
+                <li>
+                    <span>2025 — 2026</span>
                     <h3>General Project Manager</h3>
-
-                    <p>
-                        Responsible for vendor coordination,
-                        operational planning, project continuity,
-                        and managing collaborative activities
-                        across multiple operational environments.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer>
+                    <p>I coordinated vendors, planned operations and kept teams aligned as projects progressed.</p>
+                </li>
+                <li>
+                    <span>2023 — 2025</span>
+                    <h3>IT Support &amp; Marketing</h3>
+                    <p>I troubleshot technical issues, supported operational systems and helped with marketing activities.</p>
+                </li>
+                <li>
+                    <span>2021 — 2023</span>
+                    <h3>PMB Staff</h3>
+                    <p>At Cendekia Abditama University, I processed admissions data and provided IT and operational support for student admissions.</p>
+                </li>
+                <li>
+                    <span>2020 — 2024</span>
+                    <h3>Informatics Engineering</h3>
+                    <p>I graduated from Cendekia Abditama University in 2024. My studies sparked my interest in how technology can improve everyday operations.</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+    <footer id="contact">
 
         <div class="footer-socials">
             <a class="social-link instagram" href="https://www.instagram.com/fallqyun/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Fallqyun">
