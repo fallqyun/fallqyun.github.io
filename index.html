@@ -82,9 +82,104 @@
             .actions { font-size: 14px; gap: 16px; }
             #experience { padding-block: 36px; }
         }
+
+        .motion-switch {
+            display: block; margin: 20px 0 0; padding: 10px 0; border: 0;
+            background: transparent; color: var(--muted); font-size: 14px; cursor: pointer;
+        }
+        .motion-switch[hidden] { display: none; }
+        .motion-switch::before {
+            content: ""; display: inline-block; vertical-align: middle; margin-right: 9px;
+            width: 30px; height: 18px; border-radius: 12px;
+            background: radial-gradient(circle at 9px 9px, white 5px, transparent 6px), #435159;
+        }
+        .motion-switch[aria-pressed="true"]::before {
+            background: radial-gradient(circle at 21px 9px, #10242a 5px, transparent 6px), var(--mint);
+        }
+        .home-page .effects-enabled .portrait { transition: transform .25s ease-out; }
+        /* Pointer lighting */
+        body.home-page {
+            background: radial-gradient(ellipse at 83% 15%, #143b38, transparent 36%),
+                        radial-gradient(ellipse at 4% 38%, #17223a, transparent 38%), #080e14;
+            isolation: isolate;
+        }
+        .light-field {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: radial-gradient(#a6ffef25 1px, transparent 1px) center / 24px 24px;
+            mask-image: linear-gradient(140deg, #000, transparent 84%);
+        }
+        .light-field::after {
+            content: ""; position: absolute; width: 640px; height: 640px;
+            left: -320px; top: -320px; transform: translate3d(var(--x, 25vw),var(--y, 45vh),0);
+            background: radial-gradient(circle, #76fbdc30, transparent 69%);
+        }
+        .intro { padding-block: clamp(46px,5vw,72px); }
+        h1 em {
+            background: linear-gradient(110deg,#a2ffce,#68ebdd 57%,#a6bcff);
+            background-clip: text; color: transparent; padding-right: .1em;
+        }
+        .actions a { border-radius: 32px; transition: transform .2s, box-shadow .2s; }
+        .actions a:last-child { padding-inline: 19px; border: 1px solid #ffffff47; }
+        .actions a:hover { transform: translateY(-3px); text-decoration: none; box-shadow: 0 8px 26px #5ce9cd2b; }
+        .portrait {
+            transform: perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+            transition: transform .25s ease-out; transform-style: preserve-3d;
+        }
+        .portrait img, .portrait::before { border-radius: 32px 120px 32px 32px; }
+        .portrait img { box-shadow: 0 22px 60px #0005; }
+        .portrait::before { background: linear-gradient(140deg,#8effcd22,#8396ff33); }
+        .signature {
+            position: absolute; left: -6%; bottom: 8%; transform: translateZ(34px);
+            display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+            background: #07151edb; backdrop-filter: blur(16px); border-radius: 18px;
+            border: 1px solid #b7ffea55; box-shadow: 0 12px 40px #0004;
+            font-weight: 600; font-size: 18px;
+        }
+        .signature svg { color: var(--mint); }
+        .signature small {
+            display: block; font: 11px monospace; letter-spacing: .13em;
+            color: var(--mint); margin-bottom: 4px;
+        }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .filters[hidden] { display: none; }
+        .filters button {
+            border: 1px solid #ffffff38; color: #ced9e2; border-radius: 24px;
+            background: #101c26; padding: 12px 16px; font-size: 14px; cursor: pointer;
+        }
+        .filters button:hover { border-color: var(--mint); }
+        .filters button[aria-pressed="true"] { color: #10202b; background: var(--mint); }
+        .career li, .career li:first-child {
+            position: relative; margin: 0 0 16px; padding: 24px 26px 24px 44px;
+            background: linear-gradient(115deg,#152632d9,#101721b3);
+            border: 1px solid var(--line); border-radius: 20px;
+            transition: border-color .2s, transform .2s;
+        }
+        .career li::before {
+            content: ""; position: absolute; top: 29px; left: 21px; width: 8px; height: 8px;
+            border-radius: 50%; background: #a6bcff;
+        }
+        .career li:first-child {
+            background: linear-gradient(110deg,#16443e,#102629); border-color: #84f5c566;
+        }
+        .career li:first-child::before { background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+        @media (hover:hover) {
+            .career li:hover { transform: translateY(-3px); border-color: var(--mint); }
+        }
+        @media (max-width: 950px) {
+            .actions { gap: 10px; font-size: 14px; }
+            .actions a:first-child, .actions a:last-child { padding-inline: 14px; }
+            .signature { left: 4%; bottom: 5%; font-size: 16px; padding: 12px; }
+        }
+        @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+        @media (prefers-reduced-motion: reduce) {
+            .home-page *, .home-page { transition: none; animation: none; }
+            .actions a:hover, .career li:hover { transform: none; }
+        }
+        @media (forced-colors: active) { h1 em { color: CanvasText; } }
     </style>
 </head>
 <body class="home-page">
+    <div class="light-field" aria-hidden="true"></div>
     <nav class="navbar">
     <div class="nav-group left">
         <a href="index.html" class="nav-link active">
@@ -118,40 +213,55 @@
                 <div class="role">Business Support Officer</div>
                 <span class="company">PT. Giri Utama Danantara</span>
                 <h1 id="name">Muhamad<br> <em>Naufal</em></h1>
-                <p>I’m Naufal, also known as Fallqyun. I started in university admissions, moved into IT support and project management, and now work in business support.</p>
+                <p>I’m Naufal, also known as Fallqyun. My background in IT and project management shapes how I approach everyday operational problems.</p>
                 <div class="actions">
                     <a href="#experience">My experience ↓</a>
                     <a href="login.html">Get in touch →</a>
                 </div>
+                <button class="motion-switch" hidden aria-pressed="false">Cursor effects</button>
             </div>
             <div class="portrait">
                 <img src="profile.jpg" alt="Muhamad Naufal" fetchpriority="high">
+                <div class="signature" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 30h30M6 25v-6m8 6V14m8 11V10m8 15V5M4 13l9-6 7 1 10-6"/>
+                    </svg>
+                    <div><small>FALLQYUN</small>Business &amp; IT</div>
+                </div>
             </div>
         </section>
         <section id="experience" aria-labelledby="journey">
-            <h2 id="journey">My journey</h2>
-            <ol class="career">
-                <li>
+            <div>
+                <h2 id="journey">My journey</h2>
+                <div class="filters" role="group" aria-label="Filter experience" hidden>
+                    <button data-filter="all" aria-pressed="true">All</button>
+                    <button data-filter="business" aria-pressed="false">Business</button>
+                    <button data-filter="tech" aria-pressed="false">IT</button>
+                    <button data-filter="education" aria-pressed="false">Education</button>
+                </div>
+            </div>
+            <ol class="career" aria-live="polite">
+                <li data-fields="business">
                     <span>Present</span>
                     <h3>Business Support Officer</h3>
                     <p>PT. Giri Utama Danantara</p>
                 </li>
-                <li>
+                <li data-fields="business">
                     <span>2025 — 2026</span>
                     <h3>General Project Manager</h3>
                     <p>I coordinated vendors, planned operations and kept teams aligned as projects progressed.</p>
                 </li>
-                <li>
+                <li data-fields="tech business">
                     <span>2023 — 2025</span>
                     <h3>IT Support &amp; Marketing</h3>
                     <p>I troubleshot technical issues, supported operational systems and helped with marketing activities.</p>
                 </li>
-                <li>
+                <li data-fields="tech">
                     <span>2021 — 2023</span>
                     <h3>PMB Staff</h3>
                     <p>At Cendekia Abditama University, I processed admissions data and provided IT and operational support for student admissions.</p>
                 </li>
-                <li>
+                <li data-fields="education">
                     <span>2020 — 2024</span>
                     <h3>Informatics Engineering</h3>
                     <p>I graduated from Cendekia Abditama University in 2024. My studies sparked my interest in how technology can improve everyday operations.</p>
@@ -196,6 +306,67 @@
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
+    <script>
+    (() => {
+        const filters = document.querySelector('.filters');
+        const entries = document.querySelectorAll('.career li');
+        filters.hidden = false;
+        filters.addEventListener('click', event => {
+            const target = event.target.closest('button');
+            if (!target) return;
+            const field = target.dataset.filter;
+            for (const button of filters.children) {
+                button.setAttribute('aria-pressed', button === target);
+            }
+            for (const entry of entries) {
+                entry.hidden = field !== 'all' && !entry.dataset.fields.split(' ').includes(field);
+            }
+        });
+
+        const light = document.querySelector('.light-field');
+        const portrait = document.querySelector('.portrait');
+        const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+        const toggle = document.querySelector('.motion-switch');
+        const intro = document.querySelector('.intro');
+        const mouse = matchMedia('(any-pointer: fine)');
+        function setMotion(enabled) {
+            reset();
+            toggle.setAttribute('aria-pressed', enabled);
+            intro.classList.toggle('effects-enabled', enabled);
+        }
+        let frame;
+        function reset() {
+            cancelAnimationFrame(frame);
+            frame = null;
+            light.style.removeProperty('--x');
+            light.style.removeProperty('--y');
+            portrait.style.removeProperty('--rx');
+            portrait.style.removeProperty('--ry');
+        }
+        let x, y;
+        window.addEventListener('pointermove', event => {
+            if (event.pointerType === 'touch') return;
+            toggle.hidden = false;
+            if (!intro.classList.contains('effects-enabled')) return;
+            x = event.clientX;
+            y = event.clientY;
+            if (frame != null) return;
+            frame = requestAnimationFrame(() => {
+                frame = null;
+                light.style.setProperty('--x', x + 'px');
+                light.style.setProperty('--y', y + 'px');
+                portrait.style.setProperty('--rx', (0.5 - y / innerHeight) * 8 + 'deg');
+                portrait.style.setProperty('--ry', (x / innerWidth - 0.5) * 10 + 'deg');
+            });
+        });
+        toggle.hidden = !mouse.matches;
+        setMotion(motion.matches);
+        toggle.addEventListener('click', () => setMotion(!intro.classList.contains('effects-enabled')));
+        motion.addEventListener('change', () => setMotion(motion.matches));
+        document.documentElement.addEventListener('pointerleave', reset);
+        window.addEventListener('blur', reset);
+    })();
+    </script>
 </body>
 
 </html>
