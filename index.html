@@ -83,20 +83,6 @@
             #experience { padding-block: 36px; }
         }
 
-        .motion-switch {
-            display: block; margin: 20px 0 0; padding: 10px 0; border: 0;
-            background: transparent; color: var(--muted); font-size: 14px; cursor: pointer;
-        }
-        .motion-switch[hidden] { display: none; }
-        .motion-switch::before {
-            content: ""; display: inline-block; vertical-align: middle; margin-right: 9px;
-            width: 30px; height: 18px; border-radius: 12px;
-            background: radial-gradient(circle at 9px 9px, white 5px, transparent 6px), #435159;
-        }
-        .motion-switch[aria-pressed="true"]::before {
-            background: radial-gradient(circle at 21px 9px, #10242a 5px, transparent 6px), var(--mint);
-        }
-        .home-page .effects-enabled .portrait { transition: transform .25s ease-out; }
         /* Pointer lighting */
         body.home-page {
             background: radial-gradient(ellipse at 83% 15%, #143b38, transparent 36%),
@@ -218,7 +204,6 @@
                     <a href="#experience">My experience ↓</a>
                     <a href="login.html">Get in touch →</a>
                 </div>
-                <button class="motion-switch" hidden aria-pressed="false">Cursor effects</button>
             </div>
             <div class="portrait">
                 <img src="profile.jpg" alt="Muhamad Naufal" fetchpriority="high">
@@ -325,15 +310,7 @@
 
         const light = document.querySelector('.light-field');
         const portrait = document.querySelector('.portrait');
-        const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-        const toggle = document.querySelector('.motion-switch');
-        const intro = document.querySelector('.intro');
-        const mouse = matchMedia('(any-pointer: fine)');
-        function setMotion(enabled) {
-            reset();
-            toggle.setAttribute('aria-pressed', enabled);
-            intro.classList.toggle('effects-enabled', enabled);
-        }
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         let frame;
         function reset() {
             cancelAnimationFrame(frame);
@@ -346,8 +323,6 @@
         let x, y;
         window.addEventListener('pointermove', event => {
             if (event.pointerType === 'touch') return;
-            toggle.hidden = false;
-            if (!intro.classList.contains('effects-enabled')) return;
             x = event.clientX;
             y = event.clientY;
             if (frame != null) return;
@@ -355,14 +330,10 @@
                 frame = null;
                 light.style.setProperty('--x', x + 'px');
                 light.style.setProperty('--y', y + 'px');
-                portrait.style.setProperty('--rx', (0.5 - y / innerHeight) * 8 + 'deg');
-                portrait.style.setProperty('--ry', (x / innerWidth - 0.5) * 10 + 'deg');
+                portrait.style.setProperty('--rx', (0.5 - y / innerHeight) * (reduced.matches ? 1 : 8) + 'deg');
+                portrait.style.setProperty('--ry', (x / innerWidth - 0.5) * (reduced.matches ? 1 : 10) + 'deg');
             });
         });
-        toggle.hidden = !mouse.matches;
-        setMotion(motion.matches);
-        toggle.addEventListener('click', () => setMotion(!intro.classList.contains('effects-enabled')));
-        motion.addEventListener('change', () => setMotion(motion.matches));
         document.documentElement.addEventListener('pointerleave', reset);
         window.addEventListener('blur', reset);
     })();
